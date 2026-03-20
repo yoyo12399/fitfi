@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FitFi – AI Powered Smart Fitness Coach</title>
+<meta name="description" content="FitFi is an AI-powered smart fitness coach app for tracking workouts, yoga, therapy exercises, and health metrics."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<div id="app-frame">
+
+<!-- TOP BAR -->
+<header class="top-bar" id="topBar">
+  <div class="avatar"><img alt="User" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ0GV3ri8HkWCXm5idcEPkKj1QqStYu4doQ_tjctq8gKb8LUqVReHBQ4t2nr2b3Ahs3h_xuHn5JAQ-dR4YzLkhRqKsgjidzNsWH7CZhm77qnOPHRaNTAqgwyOh5WfT86whF1lbDBi3mFXf09hHZxxLxVFAsxZV-wKJgZEU1X-clHRVVKmylR-B3K-B6EM3htm-oFIK_Vd4Q-DdnQ5aM5RGXc4jGqRHu2dtnWnvhyXCkSYG-6Mv1GhjztHXBcDTen8pq5v1DierBGQ"/></div>
+  <div class="brand" id="topBarTitle">FITFI</div>
+  <button class="icon-btn" onclick="showNotification()"><span class="material-symbols-outlined">notifications</span></button>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+
+<!-- ===== TAB 1: HOME ===== -->
+<section class="tab-panel active" id="tab-home">
+<div class="section-pad" style="padding-top:20px;padding-bottom:20px">
+<!-- Daily Progress -->
+<div class="glass-card neon-glow" style="border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;margin-bottom:24px">
+  <div style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:rgba(202,253,0,0.1);border-radius:50%;filter:blur(60px)"></div>
+  <div style="position:relative;z-index:1">
+    <p class="font-headline text-muted" style="font-size:10px;text-transform:uppercase;letter-spacing:3px;font-weight:700">Daily Progress</p>
+    <h2 class="font-headline" style="font-size:36px;font-weight:800;letter-spacing:-1px;margin-top:4px">8,432 <span class="text-muted" style="font-size:14px;font-weight:500">STEPS</span></h2>
+    <div style="display:flex;gap:24px;margin-top:16px">
+      <div><p class="text-muted" style="font-size:9px;text-transform:uppercase;font-weight:700;letter-spacing:1px">Calories</p><p class="font-headline" style="font-size:18px;font-weight:700">1,240 <span class="text-muted" style="font-size:11px">kcal</span></p></div>
+      <div><p class="text-muted" style="font-size:9px;text-transform:uppercase;font-weight:700;letter-spacing:1px">Active Time</p><p class="font-headline" style="font-size:18px;font-weight:700">42 <span class="text-muted" style="font-size:11px">min</span></p></div>
+    </div>
+  </div>
+  <div style="position:relative;width:110px;height:110px;flex-shrink:0">
+    <svg viewBox="0 0 128 128" style="transform:rotate(-90deg);width:100%;height:100%">
+      <circle cx="64" cy="64" r="56" fill="transparent" stroke="var(--surface-container-highest)" stroke-width="8"/>
+      <circle cx="64" cy="64" r="56" fill="transparent" stroke="var(--secondary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="351.85" stroke-dashoffset="88" class="progress-ring-circle" style="animation:ring-draw 1.5s ease-out"/>
+    </svg>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><span class="font-headline" style="font-size:22px;font-weight:900">75%</span></div>
+  </div>
+</div>
+<!-- Daily Challenge -->
+<div style="margin-bottom:28px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px;margin-bottom:12px">
+    <h3 class="font-headline" style="font-size:18px;font-weight:700">Daily Challenge</h3>
+    <span class="font-headline" style="color:var(--primary);font-size:13px;font-weight:700">+250 XP</span>
+  </div>
+  <div class="bg-surface-container-low" style="border-radius:12px;padding:20px;border-left:4px solid var(--primary)">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(202,253,0,0.1);display:flex;align-items:center;justify-content:center;color:var(--primary)"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">bolt</span></div>
+      <div><p style="font-weight:700">Explosive Cardio</p><p class="text-muted" style="font-size:12px">Complete 15 minutes of HIIT sprints</p></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--on-surface-variant);margin-bottom:8px"><span>Progress</span><span>12 / 15 MIN</span></div>
+    <div style="height:8px;width:100%;background:var(--surface-container-highest);border-radius:9999px;overflow:hidden"><div style="height:100%;width:80%;background:linear-gradient(to right,var(--primary-container),var(--secondary));border-radius:9999px;box-shadow:0 0 10px rgba(202,253,0,0.3);animation:progress-grow 1.5s ease-out"></div></div>
+  </div>
+</div>
+<!-- Metrics Grid -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <!-- AI Push-ups -->
+  <div class="bg-surface-container card-hover" style="padding:20px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1">fitness_center</span>
+      <span class="text-muted" style="font-size:9px;font-weight:700;text-transform:uppercase;background:var(--surface-container-high);padding:4px 8px;border-radius:6px">AI Tracking</span>
+    </div>
+    <div><p class="font-headline" style="font-size:36px;font-weight:900">28</p><p class="text-muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px">AI Push-ups</p></div>
+    <button class="btn-secondary" style="width:100%;padding:10px;font-size:11px">Start Set</button>
+  </div>
+  <!-- Heart Rate -->
+  <div class="bg-surface-container-low card-hover" style="padding:20px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1;border-top:1px solid rgba(255,255,255,0.03)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <span class="material-symbols-outlined text-error" style="font-variation-settings:'FILL' 1">favorite</span>
+      <span class="text-error" style="font-size:9px;font-weight:700;animation:pulse-ring 2s infinite">LIVE</span>
+    </div>
+    <div>
+      <div style="display:flex;align-items:baseline;gap:4px"><p class="font-headline" style="font-size:36px;font-weight:900" id="heartRateVal">72</p><p class="text-muted" style="font-size:11px;font-weight:700">BPM</p></div>
+      <p class="text-muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Heart Rate</p>
+    </div>
+    <div class="heart-wave"><div style="background:rgba(255,115,81,0.2);height:40%"></div><div style="background:rgba(255,115,81,0.4);height:60%"></div><div style="background:rgba(255,115,81,0.6);height:80%"></div><div style="background:rgba(255,115,81,0.4);height:50%"></div><div style="background:rgba(255,115,81,0.2);height:30%"></div></div>
+  </div>
+  <!-- Water Tracker -->
+  <div class="bg-surface-container" style="grid-column:span 2;padding:20px 24px;border-radius:16px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:16px">
+      <div style="width:48px;height:48px;border-radius:12px;background:rgba(59,130,246,0.1);display:flex;align-items:center;justify-content:center;color:#60a5fa"><span class="material-symbols-outlined">water_drop</span></div>
+      <div><p class="font-headline" style="font-size:18px;font-weight:700"><span id="waterVal">1.8</span> <span class="text-muted" style="font-size:12px">/ 2.5L</span></p><p class="text-muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Hydration Level</p></div>
+    </div>
+    <button onclick="addWater()" style="width:40px;height:40px;border-radius:50%;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;transition:transform 0.2s" onmousedown="this.style.transform='scale(0.9)'" onmouseup="this.style.transform='scale(1)'"><span class="material-symbols-outlined">add</span></button>
+  </div>
+  <!-- Chin-ups -->
+  <div class="bg-surface-container-low card-hover" style="padding:20px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1">
+    <span class="material-symbols-outlined" style="color:var(--primary);font-variation-settings:'FILL' 1">reorder</span>
+    <div><p class="font-headline" style="font-size:36px;font-weight:900">12</p><p class="text-muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Chin-ups</p></div>
+    <p style="font-size:10px;color:var(--primary);font-weight:700">+2 from yesterday</p>
+  </div>
+  <!-- Distance -->
+  <div class="bg-surface-container card-hover" style="padding:20px;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1">
+    <span class="material-symbols-outlined text-muted">steps</span>
+    <div><p class="font-headline" style="font-size:22px;font-weight:900">6.4 <span style="font-size:13px;font-weight:700">km</span></p><p class="text-muted" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Distance</p></div>
+    <div style="width:100%;height:4px;background:var(--surface-container-highest);border-radius:9999px;overflow:hidden"><div style="height:100%;width:66%;background:var(--on-surface-variant)"></div></div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ===== TAB 2: MAP ===== -->
+<section class="tab-panel" id="tab-map">
+<div style="position:relative;height:calc(100vh - 150px);min-height:600px;background:#0a0a0a;overflow:hidden">
+  <!-- Map Background -->
+  <div class="map-grid" style="position:absolute;inset:0;opacity:0.2"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--bg),transparent)"></div>
+  <img alt="Dark Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPkTqaGR8dYy8sHQXMoaxH_NAkdwa6DMezR6kbYvTEdcysnp_RuvAi_VZxIU-2iTKjGbDJwEeylG5RFRWSCWZjheGVHdG76UAohftMw2EjUh06gC85N6jQvNQ1DO-fGYLWWCClFhhqVK169yg8ypdfKbwJQ8cA-oklKo3p4-4xFylUAg9iiK6-Yvc2EJJHsmIzfprZCMQED6fuEsaUN3fKG0xMxOPKj-bDu9MAW0GmwLtc5FGqPA23OHP9N3dvRl_WeSk10wecy44" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.3;mix-blend-mode:luminosity"/>
+  <!-- SVG Route -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 375 700" fill="none">
+    <path d="M100 550 Q 150 450 250 400 T 300 250" stroke="#CCFF00" stroke-width="4" stroke-linecap="round" stroke-dasharray="10" opacity="0.8" style="animation:route-dash 20s linear infinite"/>
+    <foreignObject x="84" y="534" width="32" height="32"><div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse-ring 2s infinite"><div style="width:12px;height:12px;background:var(--on-primary-container);border-radius:50%"></div></div></foreignObject>
+    <foreignObject x="284" y="218" width="40" height="40"><div style="animation:bounce-marker 2s infinite;display:flex;flex-direction:column;align-items:center"><span class="material-symbols-outlined text-error" style="font-size:30px;font-variation-settings:'FILL' 1">flag</span></div></foreignObject>
+  </svg>
+  <!-- Top Stats Bar -->
+  <div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);width:90%">
+    <div style="background:rgba(32,31,31,0.6);backdrop-filter:blur(20px);border-radius:9999px;padding:4px;display:flex;align-items:center;justify-content:space-around">
+      <div style="text-align:center;padding:8px 16px"><span class="font-headline text-muted" style="font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:block">Time</span><span class="font-headline" style="font-size:17px;font-weight:700" id="mapTime">32:12</span></div>
+      <div style="height:32px;width:1px;background:rgba(73,72,71,0.2)"></div>
+      <div style="text-align:center;padding:8px 16px"><span class="font-headline text-muted" style="font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:block">Distance</span><span class="font-headline" style="font-size:17px;font-weight:700;color:var(--primary)">4.8 <span style="font-size:12px">KM</span></span></div>
+      <div style="height:32px;width:1px;background:rgba(73,72,71,0.2)"></div>
+      <div style="text-align:center;padding:8px 16px"><span class="font-headline text-muted" style="font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;display:block">Calories</span><span class="font-headline" style="font-size:17px;font-weight:700">450 <span style="font-size:12px">KCAL</span></span></div>
+    </div>
+  </div>
+  <!-- Map Controls -->
+  <div style="position:absolute;right:20px;bottom:260px;display:flex;flex-direction:column;gap:12px">
+    <button style="width:48px;height:48px;background:var(--surface-container-high);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.3)" onclick="toast('Location centered')"><span class="material-symbols-outlined">my_location</span></button>
+    <button style="width:48px;height:48px;background:var(--surface-container-high);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,0.3)" onclick="toast('Map layers')"><span class="material-symbols-outlined">layers</span></button>
+  </div>
+  <!-- Bottom Panel -->
+  <div style="position:absolute;bottom:10px;left:0;width:100%;padding:0 20px">
+    <div style="background:rgba(19,19,19,0.95);backdrop-filter:blur(24px);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.5)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px">
+        <div>
+          <h3 class="font-headline" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:900;color:var(--primary);margin-bottom:4px">Jogging Goal</h3>
+          <p class="font-headline" style="font-size:22px;font-weight:700">3.0 <span class="text-muted" style="font-size:16px">/ 5.0 KM</span></p>
+        </div>
+        <div style="background:rgba(16,110,0,0.2);padding:4px 12px;border-radius:9999px;display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--secondary);border-radius:50%;animation:pulse-ring 2s infinite"></div><span class="font-headline" style="font-size:9px;font-weight:900;color:var(--secondary);text-transform:uppercase;letter-spacing:2px">On Track</span></div>
+      </div>
+      <div style="position:relative;width:100%;height:10px;background:var(--surface-container-highest);border-radius:9999px;overflow:hidden;margin-bottom:20px"><div style="position:absolute;top:0;left:0;height:100%;width:60%;background:linear-gradient(to right,var(--primary),var(--secondary));border-radius:9999px;box-shadow:0 0 15px rgba(47,248,1,0.3)"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="bg-surface-container" style="padding:12px;border-radius:12px">
+          <span class="font-headline text-muted" style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Weekly</span>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;height:32px;gap:3px;margin-top:8px">
+            <div style="flex:1;background:var(--surface-container-highest);height:40%;border-radius:2px"></div>
+            <div style="flex:1;background:var(--surface-container-highest);height:60%;border-radius:2px"></div>
+            <div style="flex:1;background:var(--surface-container-highest);height:30%;border-radius:2px"></div>
+            <div style="flex:1;background:var(--primary);height:85%;border-radius:2px"></div>
+            <div style="flex:1;background:var(--secondary);height:45%;border-radius:2px"></div>
+            <div style="flex:1;background:var(--surface-container-highest);height:20%;border-radius:2px"></div>
+            <div style="flex:1;background:var(--surface-container-highest);height:10%;border-radius:2px"></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-around">
+          <button onclick="toast('Session stopped')" style="width:48px;height:48px;background:var(--error-container);color:var(--on-surface);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform 0.2s" onmousedown="this.style.transform='scale(0.9)'" onmouseup="this.style.transform='scale(1)'"><span class="material-symbols-outlined" style="font-size:22px;font-variation-settings:'FILL' 1">stop</span></button>
+          <button onclick="toast('Session paused')" style="width:48px;height:48px;background:linear-gradient(135deg,var(--primary),var(--primary-container));color:var(--on-primary-container);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(202,253,0,0.2);transition:transform 0.2s" onmousedown="this.style.transform='scale(0.9)'" onmouseup="this.style.transform='scale(1)'"><span class="material-symbols-outlined" style="font-size:26px;font-variation-settings:'FILL' 1">pause</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== TAB 3: EXPLORE ===== -->
+<section class="tab-panel" id="tab-explore">
+<div class="section-pad" style="padding-top:20px;padding-bottom:20px">
+  <span class="font-headline" style="color:var(--primary);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:8px">Intelligence Hub</span>
+  <h2 class="font-headline" style="font-size:32px;font-weight:700;letter-spacing:-1px;margin-bottom:8px">Explore Hub</h2>
+  <p class="text-muted" style="font-size:14px;margin-bottom:28px">Command your physical evolution with neural-mapped training protocols.</p>
+  <!-- AI Planner Cards -->
+  <div style="display:flex;flex-direction:column;gap:20px;margin-bottom:32px">
+    <!-- AI Gym Planner -->
+    <div class="card-hover" onclick="openSubScreen('sub-body-scan','gym')" style="position:relative;overflow:hidden;border-radius:16px;background:var(--surface-container-low);min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,#0e0e0e,rgba(14,14,14,0.4),transparent);z-index:1"></div>
+      <img alt="Gym" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZtvA2BsMvzO4pNIuthavtH7PeTnoQRlmxF3OOzgrEXztmI-npj5WyM30aMYaeFPWcSvexSiMx4OFlynj30-qX1g7Z64AlFMXE5J8wa02vaIQrcc4K1JeUyxNlbN_cAtD7FWMEYMw5Sf5nWntjfurZ_vZhJFtQ5OJBiclIMWPEv-thT3FCtBqsXx58y0DSIM9kgy0zZ-SFfi6no39R-Kh5YqnNb4eMcsxGnTYYPDzwnfUvNUFKnzHJxmMmSB145UP3ukXA00E6SIs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6"/>
+      <div style="position:relative;z-index:2">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:rgba(202,253,0,0.1);border:1px solid rgba(202,253,0,0.2);margin-bottom:12px;backdrop-filter:blur(10px)">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--primary);animation:pulse-ring 2s infinite"></span>
+          <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--primary)">Neural Network Active</span>
+        </div>
+        <h3 class="font-headline" style="font-size:26px;font-weight:700;margin-bottom:6px">AI Gym Planner</h3>
+        <p class="text-muted" style="font-size:13px;margin-bottom:20px">Build Muscle with AI Plan</p>
+        <button class="btn-primary" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px">Initialize Protocol <span class="material-symbols-outlined" style="font-size:16px">bolt</span></button>
+      </div>
+    </div>
+    <!-- AI Yoga Planner -->
+    <div class="card-hover" onclick="openSubScreen('sub-body-scan','yoga')" style="position:relative;overflow:hidden;border-radius:16px;background:var(--surface-container-low);min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,#0e0e0e,rgba(14,14,14,0.4),transparent);z-index:1"></div>
+      <img alt="Yoga" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdt1QiONJmCmWBcgk8y0BN1YZ2B_iQXxqTF1ZN2N75gOxycpGtT3LOACUHJEVWTkFaMqqTqNZFe9y2hzsgmDAbQ8utzwp-GZMdmmk93gwF48m6VWG9_rFtx37P5-xOuZzkue3SdmYYc59p9tgwoSGoAfvgGi0ZCJReekosAnf4Uv_Fuun3BfzRnvADHDOiB7bLwgCRrypBp4hFGMXblmaDJ4gq9nRbefJn7ZItmjl5ktDFeUMBnzHSikL03dyXU2N1J-bkieffCyc" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.6"/>
+      <div style="position:relative;z-index:2">
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:9999px;background:rgba(47,248,1,0.1);border:1px solid rgba(47,248,1,0.2);margin-bottom:12px;backdrop-filter:blur(10px)">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--secondary);animation:pulse-ring 2s infinite"></span>
+          <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--secondary)">Flow Optimization</span>
+        </div>
+        <h3 class="font-headline" style="font-size:26px;font-weight:700;margin-bottom:6px">AI Yoga Planner</h3>
+        <p class="text-muted" style="font-size:13px;margin-bottom:20px">Lose Weight with Yoga</p>
+        <button class="btn-secondary" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px">Begin Session <span class="material-symbols-outlined" style="font-size:16px">self_improvement</span></button>
+      </div>
+    </div>
+  </div>
+  <!-- Secondary Features -->
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="bg-surface-container card-hover" style="padding:20px;border-radius:12px;display:flex;align-items:center;gap:16px;border:1px solid rgba(73,72,71,0.05)">
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(202,253,0,0.1);display:flex;align-items:center;justify-content:center;color:var(--primary)"><span class="material-symbols-outlined">analytics</span></div>
+      <div><div class="text-muted" style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;font-weight:700">Biometrics</div><div class="font-headline" style="font-weight:500">Live Feed</div></div>
+    </div>
+    <div class="bg-surface-container card-hover" style="padding:20px;border-radius:12px;display:flex;align-items:center;gap:16px;border:1px solid rgba(73,72,71,0.05)">
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(202,253,0,0.1);display:flex;align-items:center;justify-content:center;color:var(--primary)"><span class="material-symbols-outlined">nutrition</span></div>
+      <div><div class="text-muted" style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;font-weight:700">Fueling</div><div class="font-headline" style="font-weight:500">Macro Sync</div></div>
+    </div>
+    <div class="bg-surface-container card-hover" style="padding:20px;border-radius:12px;display:flex;align-items:center;gap:16px;border:1px solid rgba(73,72,71,0.05)">
+      <div style="width:48px;height:48px;border-radius:50%;background:rgba(202,253,0,0.1);display:flex;align-items:center;justify-content:center;color:var(--primary)"><span class="material-symbols-outlined">share_location</span></div>
+      <div><div class="text-muted" style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;font-weight:700">Community</div><div class="font-headline" style="font-weight:500">Heat Map</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== TAB 4: THERAPY ===== -->
+<section class="tab-panel" id="tab-therapy">
+<div class="section-pad" style="padding-top:20px;padding-bottom:20px">
+  <div style="display:inline-block;padding:4px 14px;margin-bottom:16px;border-radius:9999px;background:rgba(16,110,0,0.2);color:var(--secondary);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-family:'Space Grotesk'">Active Recovery</div>
+  <h2 class="font-headline" style="font-size:40px;font-weight:800;letter-spacing:-1px;margin-bottom:6px">Therapy</h2>
+  <p class="text-muted" style="font-size:16px;font-weight:500;margin-bottom:32px">Personalized Pain Relief</p>
+  <!-- Featured Routine -->
+  <div class="card-hover" onclick="openTherapyExercises('full')" style="position:relative;overflow:hidden;border-radius:16px;background:var(--surface-container-low);margin-bottom:40px;cursor:pointer">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,#000,transparent);z-index:1;opacity:0.8"></div>
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPM9iBOC88NizMUYQroFlhlSpy6TTJc09eEg3spf2NfKAGRGgUG-3jGZwNafHfQZkYP3r3DPMSPbrxX0gMHj4iMghjfMOT7QWwVDews2wenTxExlWCvp6iMX0Yft0jdG_dGI6cZb52ZOYF9br7swO2wk7-l7wrP6rN-wnZkSVhOMbY9ynkhXhJxOQPclPzrCbbFN2EEmpAX4jz4IjkukPWEF83qdc7uZOFwOnXywjxKcpoUIkfypwYJ8okqQQtqvyRilG8aZIMqd0" alt="Therapy" style="width:100%;height:220px;object-fit:cover;filter:grayscale(1)"/>
+    <div style="position:absolute;bottom:0;left:0;padding:24px;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <span class="text-accent" style="font-size:9px;text-transform:uppercase;letter-spacing:3px;font-weight:700;font-family:'Space Grotesk';display:block;margin-bottom:4px">Recommended for you</span>
+        <h3 class="font-headline" style="font-size:20px;font-weight:700">Full Body Decompression</h3>
+        <p class="text-muted" style="font-size:13px;margin-top:4px">15 mins • 8 exercises</p>
+      </div>
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--primary-container);display:flex;align-items:center;justify-content:center;color:var(--on-primary-container);flex-shrink:0"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">play_arrow</span></div>
+    </div>
+  </div>
+  <!-- Category Grid -->
+  <h4 class="font-headline text-muted" style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:8px"><span style="width:32px;height:1px;background:var(--outline-variant)"></span> Target Areas</h4>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:32px">
+    <div class="glass-card card-hover" onclick="openTherapyExercises('head')" style="padding:24px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+      <div style="width:48px;height:48px;border-radius:12px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;color:var(--accent)"><span class="material-symbols-outlined" style="font-size:28px">neurology</span></div>
+      <div><h5 class="font-headline" style="font-size:16px;font-weight:700">Head Pain</h5><p class="text-muted" style="font-size:11px;margin-top:2px">Headache Relief</p></div>
+      <p class="text-muted" style="font-size:9px;opacity:0.6;font-weight:500">6 Targeted Exercises</p>
+    </div>
+    <div class="glass-card card-hover" onclick="openTherapyExercises('neck')" style="padding:24px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+      <div style="width:48px;height:48px;border-radius:12px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;color:var(--accent)"><span class="material-symbols-outlined" style="font-size:28px">person_play</span></div>
+      <div><h5 class="font-headline" style="font-size:16px;font-weight:700">Neck Pain</h5><p class="text-muted" style="font-size:11px;margin-top:2px">Exercises & stretches</p></div>
+      <p class="text-muted" style="font-size:9px;opacity:0.6;font-weight:500">8 Targeted Exercises</p>
+    </div>
+    <div class="glass-card card-hover" onclick="openTherapyExercises('back')" style="padding:24px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+      <div style="width:48px;height:48px;border-radius:12px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;color:var(--accent)"><span class="material-symbols-outlined" style="font-size:28px">accessibility_new</span></div>
+      <div><h5 class="font-headline" style="font-size:16px;font-weight:700">Back Pain</h5><p class="text-muted" style="font-size:11px;margin-top:2px">Back Pain Relief</p></div>
+      <p class="text-muted" style="font-size:9px;opacity:0.6;font-weight:500">12 Targeted Exercises</p>
+    </div>
+    <div class="glass-card card-hover" onclick="openTherapyExercises('knee')" style="padding:24px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+      <div style="width:48px;height:48px;border-radius:12px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;color:var(--accent)"><span class="material-symbols-outlined" style="font-size:28px">orthopedics</span></div>
+      <div><h5 class="font-headline" style="font-size:16px;font-weight:700">Knee / Leg</h5><p class="text-muted" style="font-size:11px;margin-top:2px">Joint Mobility</p></div>
+      <p class="text-muted" style="font-size:9px;opacity:0.6;font-weight:500">10 Targeted Exercises</p>
+    </div>
+  </div>
+  <!-- Weekly Progress -->
+  <div class="glass-card" style="padding:28px;border-radius:12px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;right:0;width:128px;height:128px;background:rgba(204,255,0,0.05);border-radius:50%;filter:blur(60px);margin:-40px -40px 0 0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1">
+      <div>
+        <p class="font-headline" style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:8px">Weekly Progress</p>
+        <div style="display:flex;align-items:baseline;gap:8px"><span class="font-headline" style="font-size:36px;font-weight:900">84%</span><span class="text-muted" style="font-size:12px">Recovery Score</span></div>
+      </div>
+      <div style="height:64px;width:4px;border-radius:9999px;background:var(--surface-container-highest)"><div style="height:80%;width:100%;background:var(--accent);border-radius:9999px;box-shadow:0 0 10px rgba(204,255,0,0.5)"></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== TAB 5: ACCOUNT ===== -->
+<section class="tab-panel" id="tab-account">
+<div class="section-pad" style="padding-top:20px;padding-bottom:20px">
+  <h1 class="font-headline" style="font-size:26px;font-weight:800;letter-spacing:-0.5px">Keep going, Neeraj!</h1>
+  <p class="text-muted" style="font-weight:500;margin-bottom:24px">You're in the top 5% of athletes this week.</p>
+  <!-- Ranking Card -->
+  <div class="glass-card" style="border-radius:16px;padding:28px;margin-bottom:16px;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-48px;top:-48px;width:192px;height:192px;background:rgba(202,253,0,0.1);border-radius:50%;filter:blur(60px)"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1">
+      <div>
+        <span class="text-muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px">Global Ranking</span>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span class="font-headline" style="font-size:48px;font-weight:900;color:var(--primary-container)">#12</span><span class="text-secondary" style="font-weight:700;font-size:13px"><span class="material-symbols-outlined" style="font-size:14px;vertical-align:middle">arrow_upward</span> 2 spots</span></div>
+      </div>
+      <div style="text-align:right"><span class="text-muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px">Total Energy</span><p class="font-headline" style="font-size:26px;font-weight:700;margin-top:4px">12,450 <span class="text-accent" style="font-size:12px">pts</span></p></div>
+    </div>
+    <div style="padding-top:20px;margin-top:20px;border-top:1px solid rgba(73,72,71,0.1);position:relative;z-index:1">
+      <p class="text-muted" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px">Top 3 Contenders</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(32,31,31,0.5);padding:6px 14px 6px 6px;border-radius:9999px"><div style="position:relative"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5vliBUcC3HBzNPhxTYJBISzaXT64npm56k5t62dC9vbc3631HQethsjTMnjrcHc-HtQTHt2aBB8PyyowQ3aiSrohvMyI-FCsQoWhCfaneNWMqosSn0h01R40OYH7ABmKVHaJksQ1OQ76r0MtkYk4Sjr3A2YSa_s83bgbUzwuBFAqWvjmudz4QSFN_vYqX_yHOlR1cX-IaleUdEP1TC9kt3Tuih7iVg8lOF5B7N5NVyrPSHbizUhcipt3Fz7yJnX7gugg100ePK2A" style="width:36px;height:36px;border-radius:50%;object-fit:cover"/><span class="rank-badge" style="background:#FFD700">1</span></div><span style="font-weight:700;font-size:13px">Alex M.</span></div>
+        <div style="display:flex;align-items:center;gap:10px;background:rgba(32,31,31,0.5);padding:6px 14px 6px 6px;border-radius:9999px"><div style="position:relative"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPEJTXaoWubrBp6JUiSwDlogccDElcJxc0E5IFE4bmDbaWAJV4kHQlyBrmZJ6HyBWC6zBwVI4-xb9fqqiIHZpdP-FdMSo_owHZpcojCAh-5rfUQxTJufUEnw6xKKidb3-_t6yZx_S8aWTVBjyedLjDs26V3UcS-AA1v23tIM-_44-PBRp35KG72u781YNz2utm3wiGHgPnlqnZxXDzJQidiH_J3skkU5wfKA9SzIGBOnjOBwNzVwaiQR138fL3tahfMXAD7vgQ_Bc" style="width:36px;height:36px;border-radius:50%;object-fit:cover"/><span class="rank-badge" style="background:#C0C0C0">2</span></div><span style="font-weight:700;font-size:13px">Sarah J.</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Level & Points -->
+  <div class="glass-card" style="border-radius:16px;padding:28px;margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><span class="font-headline" style="font-size:17px;font-weight:700">Level 24</span><span class="font-headline" style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:2px;color:var(--primary-container)">Elite</span></div>
+    <div style="height:14px;width:100%;background:var(--surface-container-highest);border-radius:9999px;overflow:hidden;padding:2px"><div class="neon-glow" style="height:100%;width:75%;background:linear-gradient(to right,var(--primary),var(--primary-container));border-radius:9999px"></div></div>
+    <p class="text-muted" style="font-size:11px;font-weight:700;text-align:right;margin-top:6px">250 pts to Level 25</p>
+    <div style="margin-top:24px">
+      <p class="text-muted" style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px">Active Earnings</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-container-high);padding:14px 0;border-radius:12px;gap:8px"><span class="material-symbols-outlined" style="color:var(--primary-container)">fitness_center</span><span style="font-size:9px;font-weight:700">WORKOUT</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-container-high);padding:14px 0;border-radius:12px;gap:8px"><span class="material-symbols-outlined" style="color:var(--primary-container)">footprint</span><span style="font-size:9px;font-weight:700">STEPS</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-container-high);padding:14px 0;border-radius:12px;gap:8px"><span class="material-symbols-outlined" style="color:var(--primary-container)">self_care</span><span style="font-size:9px;font-weight:700">THERAPY</span></div>
+      </div>
+    </div>
+  </div>
+  <!-- Activity Stats -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+    <div class="bg-surface-container-low card-hover" style="padding:20px;border-radius:16px"><span class="material-symbols-outlined text-secondary" style="font-size:28px">bolt</span><div style="margin-top:24px"><p class="font-headline" style="font-size:26px;font-weight:700">8.4k</p><p class="text-muted" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Daily Steps</p></div></div>
+    <div class="bg-surface-container-low card-hover" style="padding:20px;border-radius:16px"><span class="material-symbols-outlined" style="font-size:28px;color:var(--primary-container)">local_fire_department</span><div style="margin-top:24px"><p class="font-headline" style="font-size:26px;font-weight:700">1.2k</p><p class="text-muted" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Calories (kcal)</p></div></div>
+    <div class="bg-surface-container-low card-hover" style="padding:20px;border-radius:16px"><span class="material-symbols-outlined text-secondary" style="font-size:28px">route</span><div style="margin-top:24px"><p class="font-headline" style="font-size:26px;font-weight:700">5.2<span style="font-size:12px;margin-left:4px">km</span></p><p class="text-muted" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Total Distance</p></div></div>
+    <div class="bg-surface-container-low card-hover" style="padding:20px;border-radius:16px"><span class="material-symbols-outlined" style="font-size:28px;color:var(--primary-container)">exercise</span><div style="margin-top:24px"><p class="font-headline" style="font-size:26px;font-weight:700">14</p><p class="text-muted" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Workouts/Week</p></div></div>
+  </div>
+  <!-- Weekly Chart -->
+  <div class="glass-card" style="border-radius:16px;padding:24px;margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="font-headline" style="font-size:14px;font-weight:700">Step Velocity</span><span class="text-muted" style="font-size:9px;text-transform:uppercase;font-weight:700;letter-spacing:2px">Last 7 Days</span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;height:80px;gap:6px">
+      <div class="chart-bar" style="background:var(--surface-container-highest);height:40%"></div>
+      <div class="chart-bar" style="background:var(--surface-container-highest);height:65%"></div>
+      <div class="chart-bar" style="background:var(--surface-container-highest);height:85%"></div>
+      <div class="chart-bar" style="background:var(--primary-container);height:95%;box-shadow:0 0 10px rgba(204,255,0,0.3)"></div>
+      <div class="chart-bar" style="background:var(--surface-container-highest);height:60%"></div>
+      <div class="chart-bar" style="background:var(--surface-container-highest);height:45%"></div>
+      <div class="chart-bar" style="background:var(--surface-container-highest);height:30%"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:8px;font-weight:700;color:var(--on-surface-variant);margin-top:8px"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+  </div>
+  <!-- Body Metrics -->
+  <div class="bg-surface-container" style="border-radius:16px;padding:24px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div style="border-right:1px solid rgba(73,72,71,0.1);padding-right:12px"><p class="text-muted" style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Height</p><p class="font-headline" style="font-size:18px;font-weight:700">180<span class="text-muted" style="font-size:11px;margin-left:4px;text-transform:uppercase">cm</span></p></div>
+    <div style="padding-left:12px"><p class="text-muted" style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Weight</p><p class="font-headline" style="font-size:18px;font-weight:700">75<span class="text-muted" style="font-size:11px;margin-left:4px;text-transform:uppercase">kg</span></p></div>
+    <div style="border-right:1px solid rgba(73,72,71,0.1);padding-right:12px"><p class="text-muted" style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">BMI Score</p><p class="font-headline" style="font-size:18px;font-weight:700">23.1</p></div>
+    <div style="padding-left:12px"><p class="text-muted" style="font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:4px">Posture</p><p class="font-headline text-secondary" style="font-size:18px;font-weight:700">EXCELLENT</p></div>
+  </div>
+  <!-- Badges & Streak -->
+  <div class="glass-card" style="border-radius:16px;padding:24px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="font-headline" style="font-size:14px;font-weight:700">Achievements</span><span class="text-accent" style="font-size:11px;font-weight:700">🔥 12 Day Streak</span></div>
+    <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:4px">
+      <div style="flex-shrink:0;width:64px;height:64px;border-radius:16px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;font-size:28px">🏆</div>
+      <div style="flex-shrink:0;width:64px;height:64px;border-radius:16px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;font-size:28px">💪</div>
+      <div style="flex-shrink:0;width:64px;height:64px;border-radius:16px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;font-size:28px">🎯</div>
+      <div style="flex-shrink:0;width:64px;height:64px;border-radius:16px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;font-size:28px">⚡</div>
+      <div style="flex-shrink:0;width:64px;height:64px;border-radius:16px;background:var(--surface-container-high);display:flex;align-items:center;justify-content:center;font-size:28px">🧘</div>
+    </div>
+  </div>
+</div>
+</section>
+
+</div><!-- /main-content -->
+
+<!-- SUB-SCREENS (overlays) -->
+<div class="sub-screen" id="sub-therapy-exercises"><!-- THERAPY_EXERCISES --></div>
+<div class="sub-screen" id="sub-body-scan"><!-- BODY_SCAN --></div>
+<div class="sub-screen" id="sub-ai-analysis"><!-- AI_ANALYSIS --></div>
+<div class="sub-screen" id="sub-goal-select"><!-- GOAL_SELECT --></div>
+<div class="sub-screen" id="sub-gym-plan"><!-- GYM_PLAN --></div>
+<div class="sub-screen" id="sub-workout-session"><!-- WORKOUT_SESSION --></div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="nav-item active" data-tab="home" id="nav-home">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">home</span>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" data-tab="map" id="nav-map">
+    <span class="material-symbols-outlined">map</span>
+    <span>Map</span>
+  </button>
+  <button class="nav-item" data-tab="explore" id="nav-explore">
+    <span class="material-symbols-outlined">explore</span>
+    <span>Explore</span>
+  </button>
+  <button class="nav-item" data-tab="therapy" id="nav-therapy">
+    <span class="material-symbols-outlined">healing</span>
+    <span>Therapy</span>
+  </button>
+  <button class="nav-item" data-tab="account" id="nav-account">
+    <span class="material-symbols-outlined">person</span>
+    <span>Account</span>
+  </button>
+</nav>
+
+<!-- Notification Toast -->
+<div id="toast" style="display:none;position:absolute;top:70px;left:50%;transform:translateX(-50%);z-index:200;background:var(--surface-container-high);color:var(--on-surface);padding:12px 24px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,0.4);border:1px solid rgba(204,255,0,0.1)">
+  <span class="material-symbols-outlined" style="vertical-align:middle;color:var(--accent);font-size:18px;margin-right:6px">check_circle</span>
+  <span id="toastMsg">Action completed!</span>
+</div>
+
+</div><!-- /app-frame -->
+
+<script src="app.js"></script>
+</body>
+</html>

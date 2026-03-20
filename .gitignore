@@ -1,0 +1,7 @@
+# Ignore stitch design source files
+stitch/
+
+# System files
+.DS_Store
+Thumbs.db
+*.log

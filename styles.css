@@ -1,0 +1,516 @@
+/* ========================================
+   FitFi – AI Powered Smart Fitness Coach
+   Design System & Global Styles
+   ======================================== */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg: #0e0e0e;
+  --surface: #0e0e0e;
+  --surface-container: #1a1919;
+  --surface-container-low: #131313;
+  --surface-container-high: #201f1f;
+  --surface-container-highest: #262626;
+  --surface-bright: #2c2c2c;
+  --primary: #f3ffca;
+  --primary-container: #cafd00;
+  --primary-dim: #beee00;
+  --accent: #CCFF00;
+  --secondary: #2ff801;
+  --secondary-dim: #2be800;
+  --secondary-container: #106e00;
+  --error: #ff7351;
+  --error-container: #b92902;
+  --on-surface: #ffffff;
+  --on-surface-variant: #adaaaa;
+  --on-primary: #516700;
+  --on-primary-container: #4a5e00;
+  --outline: #777575;
+  --outline-variant: #494847;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: #0a0a0a;
+  color: var(--on-surface);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+::-webkit-scrollbar { width: 0; display: none; }
+* { scrollbar-width: none; }
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+input, select { font-family: inherit; }
+
+/* ---------- Phone Frame (Desktop) ---------- */
+#app-frame {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 500px) {
+  body {
+    background: #050505;
+    background-image: radial-gradient(ellipse at center, #111 0%, #050505 70%);
+  }
+  #app-frame {
+    width: 375px;
+    height: 812px;
+    max-width: 375px;
+    max-height: 812px;
+    border-radius: 40px;
+    box-shadow:
+      0 0 0 2px #222,
+      0 0 0 6px #111,
+      0 25px 80px rgba(0,0,0,0.8),
+      0 0 60px rgba(204,255,0,0.03);
+    border: 1px solid #1a1a1a;
+  }
+}
+
+/* ---------- Top App Bar ---------- */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: rgba(14,14,14,0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@media (min-width: 500px) {
+  .top-bar {
+    position: absolute;
+    border-radius: 40px 40px 0 0;
+  }
+}
+
+.top-bar .brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.top-bar .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(204,255,0,0.15);
+}
+
+.top-bar .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.top-bar .icon-btn {
+  color: var(--accent);
+  font-size: 24px;
+  transition: transform 0.2s;
+}
+
+.top-bar .icon-btn:active { transform: scale(0.9); }
+
+/* ---------- Main Content Area ---------- */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 60px;
+  padding-bottom: 90px;
+  position: relative;
+}
+
+/* ---------- Tab Panels ---------- */
+.tab-panel {
+  display: none;
+  animation: fadeSlideIn 0.35s ease-out;
+}
+
+.tab-panel.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Bottom Navigation ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 12px 22px;
+  background: rgba(19,19,19,0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 2.5rem 2.5rem 0 0;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+}
+
+@media (min-width: 500px) {
+  .bottom-nav {
+    position: absolute;
+    border-radius: 0 0 40px 40px;
+  }
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 9999px;
+  transition: all 0.3s ease;
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+
+.nav-item:active { transform: scale(0.9); }
+
+.nav-item.active {
+  color: var(--accent);
+  background: linear-gradient(135deg, rgba(243,255,202,0.1), rgba(204,255,0,0.2));
+  box-shadow: 0 0 15px rgba(204,255,0,0.2);
+  opacity: 1;
+}
+
+.nav-item .material-symbols-outlined { font-size: 24px; margin-bottom: 2px; }
+
+.nav-item span:last-child {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* ---------- Glass Card ---------- */
+.glass-card {
+  background: rgba(26,25,25,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ---------- Neon Glow ---------- */
+.neon-glow {
+  box-shadow: 0 0 20px rgba(204,255,0,0.15);
+}
+
+.neon-glow-sm {
+  box-shadow: 0 0 10px rgba(204,255,0,0.1);
+}
+
+/* ---------- Typography ---------- */
+.font-headline {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-body {
+  font-family: 'Manrope', sans-serif;
+}
+
+.text-accent { color: var(--accent); }
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-muted { color: var(--on-surface-variant); }
+.text-error { color: var(--error); }
+
+/* ---------- Utility Backgrounds ---------- */
+.bg-surface { background-color: var(--surface); }
+.bg-surface-container { background-color: var(--surface-container); }
+.bg-surface-container-low { background-color: var(--surface-container-low); }
+.bg-surface-container-high { background-color: var(--surface-container-high); }
+.bg-surface-container-highest { background-color: var(--surface-container-highest); }
+
+/* ---------- Animations ---------- */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(204,255,0,0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 15px rgba(204,255,0,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(204,255,0,0); }
+}
+
+@keyframes route-dash {
+  to { stroke-dashoffset: -200; }
+}
+
+@keyframes bounce-marker {
+  0%,20%,50%,80%,100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+@keyframes scan-line {
+  0%,100% { top: 10%; opacity: 0; }
+  10%,90% { opacity: 1; }
+  50% { top: 90%; }
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+@keyframes progress-grow {
+  from { width: 0%; }
+}
+
+@keyframes ring-draw {
+  from { stroke-dashoffset: 352; }
+}
+
+@keyframes voice-bar-1 { 0%,100% { height: 8px; } 50% { height: 20px; } }
+@keyframes voice-bar-2 { 0%,100% { height: 14px; } 50% { height: 6px; } }
+@keyframes voice-bar-3 { 0%,100% { height: 10px; } 50% { height: 24px; } }
+@keyframes voice-bar-4 { 0%,100% { height: 16px; } 50% { height: 8px; } }
+
+.voice-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--secondary);
+}
+
+/* ---------- Sub-Screen (Overlay) ---------- */
+.sub-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  background: var(--bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: none;
+}
+
+.sub-screen.active {
+  display: block;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- Progress Ring SVG ---------- */
+.progress-ring-circle {
+  transition: stroke-dashoffset 1s ease-in-out;
+  filter: drop-shadow(0 0 4px rgba(47,248,1,0.4));
+}
+
+/* ---------- Map Grid ---------- */
+.map-grid {
+  background-image:
+    linear-gradient(rgba(204,255,0,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204,255,0,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- Gradient Button ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  color: var(--on-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 24px;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  box-shadow: 0 0 20px rgba(204,255,0,0.2);
+}
+
+.btn-primary:active { transform: scale(0.95); }
+
+.btn-secondary {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  transition: all 0.2s;
+  border: 1px solid rgba(73,72,71,0.3);
+}
+
+.btn-secondary:active { transform: scale(0.95); }
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  background: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-container));
+  color: var(--on-primary);
+  box-shadow: 0 0 15px rgba(204,255,0,0.3);
+}
+
+.chip:active { transform: scale(0.95); }
+
+/* ---------- Section Spacing ---------- */
+.section-pad { padding: 0 20px; }
+
+/* ---------- Heart Wave Bars ---------- */
+.heart-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 32px;
+}
+
+.heart-wave div {
+  flex: 1;
+  border-radius: 2px;
+  transition: height 0.3s;
+}
+
+/* ---------- Weekly Chart Bars ---------- */
+.chart-bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.chart-bar:hover {
+  background-color: var(--primary) !important;
+}
+
+/* ---------- Scan Animation ---------- */
+.scanning-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanning-frame::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--secondary), transparent);
+  box-shadow: 0 0 20px var(--secondary);
+  animation: scan-line 3s linear infinite;
+  z-index: 10;
+  left: 0;
+}
+
+/* ---------- Body Guide SVG ---------- */
+.body-guide {
+  stroke-dasharray: 10;
+  animation: body-dash 30s linear infinite;
+}
+
+@keyframes body-dash {
+  to { stroke-dashoffset: 1000; }
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(204,255,0,0.1);
+}
+
+.card-hover:active {
+  transform: scale(0.98);
+}
+
+/* Exercise list item */
+.exercise-item {
+  transition: transform 0.2s;
+}
+
+.exercise-item:hover {
+  transform: translateX(4px);
+}
+
+/* ---------- Leaderboard Avatar Ring ---------- */
+.rank-badge {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 900;
+  color: #000;
+}
+
+/* ---------- Misc ---------- */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aspect-square { aspect-ratio: 1; }
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
